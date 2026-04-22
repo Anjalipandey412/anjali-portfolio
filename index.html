@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anjali Pandey — Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:        #0b1120;
+    --bg2:       #101828;
+    --bg3:       #162032;
+    --surface:   #1a2840;
+    --border:    rgba(99,179,198,0.15);
+    --teal:      #4ecdc4;
+    --teal-dim:  rgba(78,205,196,0.12);
+    --gold:      #f5c842;
+    --text:      #e2eaf4;
+    --muted:     #8da3bb;
+    --white:     #f0f7ff;
+    --radius:    14px;
+    --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(11,17,32,0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--teal); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 8rem 6rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::after {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(78,205,196,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--teal-dim); border: 1px solid rgba(78,205,196,0.25);
+    color: var(--teal); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.35rem 0.9rem; border-radius: 50px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-label::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--white);
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero-name .accent { color: var(--teal); }
+
+  .hero-title {
+    font-size: 1.1rem; font-weight: 300; color: var(--muted);
+    margin: 0.8rem 0 1.6rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-desc {
+    font-size: 1rem; color: var(--text); opacity: 0.85;
+    max-width: 520px; line-height: 1.8;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; margin-top: 2.2rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.6rem; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: all var(--transition);
+  }
+  .btn-primary {
+    background: var(--teal); color: #0b1120;
+  }
+  .btn-primary:hover { background: #5ee0d8; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(78,205,196,0.3); }
+
+  .btn-outline {
+    background: transparent; color: var(--teal);
+    border: 1.5px solid rgba(78,205,196,0.4);
+  }
+  .btn-outline:hover { background: var(--teal-dim); border-color: var(--teal); transform: translateY(-2px); }
+
+  /* HERO IMAGE */
+  .hero-image-wrap {
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-image-frame {
+    position: relative; width: 340px; height: 400px;
+  }
+
+  .hero-image-frame::before {
+    content: '';
+    position: absolute; inset: -12px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, var(--teal), transparent 60%, var(--gold));
+    opacity: 0.35;
+    animation: rotateBorder 8s linear infinite;
+  }
+
+  @keyframes rotateBorder {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .hero-image-frame img {
+    position: relative; z-index: 1;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: top;
+    border-radius: 24px;
+    border: 2px solid rgba(78,205,196,0.2);
+  }
+
+  .hero-stats {
+    position: absolute; bottom: -18px; left: -24px; z-index: 2;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 0.8rem 1.2rem;
+    backdrop-filter: blur(10px);
+    display: flex; flex-direction: column; gap: 0.1rem;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; color: var(--teal);
+  }
+  .stat-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 6rem; position: relative; z-index: 1; }
+
+  .section-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    color: var(--teal); letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .section-divider {
+    width: 48px; height: 3px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    border-radius: 4px; margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text); opacity: 0.88; margin-bottom: 1.2rem; font-size: 1rem;
+  }
+
+  .about-highlights {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .highlight-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.2rem 1.4rem;
+    transition: all var(--transition);
+    position: relative; overflow: hidden;
+  }
+
+  .highlight-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--teal); border-radius: 4px 0 0 4px;
+  }
+
+  .highlight-card:hover { border-color: rgba(78,205,196,0.35); transform: translateX(4px); }
+
+  .highlight-card h4 { font-size: 0.88rem; font-weight: 600; color: var(--teal); margin-bottom: 0.3rem; }
+  .highlight-card p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+
+  .timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute; left: 18px; top: 12px; bottom: 12px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--teal), transparent);
+  }
+
+  .timeline-item {
+    display: grid; grid-template-columns: 48px 1fr;
+    gap: 1.5rem; padding-bottom: 3rem; position: relative;
+  }
+
+  .timeline-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 4px; z-index: 1;
+    position: relative;
+  }
+
+  .timeline-dot svg { width: 14px; height: 14px; fill: var(--teal); }
+
+  .timeline-content {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.8rem 2rem;
+    transition: all var(--transition);
+  }
+
+  .timeline-content:hover { border-color: rgba(78,205,196,0.35); box-shadow: 0 4px 24px rgba(0,0,0,0.2); }
+
+  .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+
+  .timeline-role { font-size: 1.05rem; font-weight: 600; color: var(--white); }
+  .timeline-company { font-size: 0.85rem; color: var(--teal); font-weight: 500; margin-bottom: 0.8rem; }
+  .timeline-date {
+    font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted);
+    background: var(--bg3); padding: 0.25rem 0.7rem; border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .timeline-content ul { padding-left: 1.2rem; }
+  .timeline-content li { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.5rem; line-height: 1.65; }
+  .timeline-content li::marker { color: var(--teal); }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg2); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+
+  .skill-group {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.6rem;
+    transition: all var(--transition);
+    position: relative; overflow: hidden;
+  }
+
+  .skill-group::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    opacity: 0; transition: opacity var(--transition);
+  }
+
+  .skill-group:hover::after { opacity: 1; }
+  .skill-group:hover { border-color: rgba(78,205,196,0.3); transform: translateY(-3px); }
+
+  .skill-group-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-group-label svg { width: 14px; height: 14px; }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .skill-tag {
+    font-size: 0.8rem; font-weight: 500;
+    background: var(--bg3); color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 0.3rem 0.75rem;
+    transition: all var(--transition);
+  }
+
+  .skill-tag:hover { background: var(--teal-dim); border-color: var(--teal); color: var(--teal); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg); }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.8rem; }
+
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 2rem;
+    transition: all var(--transition); display: flex; flex-direction: column; gap: 1rem;
+    position: relative; overflow: hidden;
+  }
+
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    opacity: 0; transition: opacity var(--transition);
+  }
+
+  .project-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(78,205,196,0.35);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-number {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    color: var(--teal); opacity: 0.6; letter-spacing: 0.1em;
+  }
+
+  .project-title { font-size: 1.05rem; font-weight: 600; color: var(--white); }
+
+  .project-problem { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+
+  .project-impact {
+    font-size: 0.82rem; color: var(--teal);
+    background: var(--teal-dim); border: 1px solid rgba(78,205,196,0.2);
+    border-radius: 8px; padding: 0.6rem 0.9rem;
+    line-height: 1.5;
+  }
+
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; }
+
+  .tech-badge {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    color: var(--muted); background: var(--bg3);
+    border: 1px solid var(--border); border-radius: 4px;
+    padding: 0.2rem 0.55rem;
+  }
+
+  /* ── RESUME ── */
+  #resume { background: var(--bg2); text-align: center; }
+
+  .resume-inner {
+    max-width: 600px; margin: 0 auto;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 3.5rem;
+    position: relative; overflow: hidden;
+  }
+
+  .resume-inner::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(78,205,196,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .resume-inner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--white); margin-bottom: 0.8rem;
+  }
+  .resume-inner p { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+
+  .btn-download {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--teal); color: #0b1120;
+    font-size: 0.95rem; font-weight: 700;
+    padding: 0.85rem 2rem; border-radius: 10px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all var(--transition);
+  }
+
+  .btn-download:hover { background: #5ee0d8; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(78,205,196,0.35); }
+
+  .resume-file-hint { font-size: 0.75rem; color: var(--muted); margin-top: 1rem; opacity: 0.7; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg); }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+
+  .contact-intro p { font-size: 1rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1rem 1.4rem;
+    text-decoration: none; color: var(--text);
+    transition: all var(--transition);
+  }
+
+  .contact-link:hover { border-color: var(--teal); color: var(--teal); transform: translateX(4px); }
+
+  .contact-link-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--teal-dim); border: 1px solid rgba(78,205,196,0.2);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .contact-link-icon svg { width: 16px; height: 16px; fill: var(--teal); }
+
+  .contact-link-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.15rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-link-value { font-size: 0.9rem; font-weight: 500; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.78rem; color: var(--muted); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .form-group input, .form-group textarea {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.7rem 1rem;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color var(--transition);
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--teal); }
+  .form-group textarea { height: 110px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem; color: var(--muted);
+  }
+  footer span { color: var(--teal); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── HAMBURGER / MOBILE ── */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    #hero { grid-template-columns: 1fr; padding: 8rem 3rem 4rem; text-align: center; }
+    .hero-desc { margin: 0 auto; }
+    .hero-cta { justify-content: center; }
+    .hero-image-wrap { order: -1; }
+    .hero-image-frame { width: 240px; height: 280px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    section { padding: 4rem 3rem; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg2); padding: 1.5rem; border-bottom: 1px solid var(--border); gap: 1rem; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Anjali<span>.</span>Pandey</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-label">Available for Opportunities</div>
+    <h1 class="hero-name">Hi, I'm<br><span class="accent">Anjali Pandey</span></h1>
+    <p class="hero-title">Software Developer · AI & Voicebot Systems · Backend Engineering</p>
+    <p class="hero-desc">
+      I build intelligent, production-grade systems — from real-time voicebots and conversational AI pipelines to call analytics and automation backends. I care about clean design and systems that actually work at scale.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        View My Work
+      </a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap">
+    <div class="hero-image-frame">
+      <img src="my_pic.jpeg" alt="Anjali Pandey — Software Developer" />
+      <div class="hero-stats">
+        <span class="stat-number">1+</span>
+        <span class="stat-label">Year Full-Time Experience</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">// who I am</div>
+  <h2 class="section-title">About Me</h2>
+  <div class="section-divider"></div>
+
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        I'm a Software Developer with a deep focus on Python-powered backend systems, AI, and real-time conversational technologies. My work sits at the intersection of software engineering and applied AI — I build things that listen, understand, and respond.
+      </p>
+      <p>
+        My journey into AI began seriously during a research internship at <strong style="color:var(--white)">IIT Kanpur</strong>, where I worked on image and data analysis pipelines, collaborating with researchers on real-world biological datasets. That experience shaped how I think about data — carefully, systematically, and with intent.
+      </p>
+      <p>
+        Since then, I've moved into full-time software development, specialising in <strong style="color:var(--white)">Voicebot systems</strong> — building everything from real-time speech pipelines and dispatcher engines to AI-powered call quality platforms. I work across the full stack of a voicebot: from WebSocket audio streams to LLM-based scoring and intent classification.
+      </p>
+      <p>
+        I'm comfortable in Python's ecosystem — Pandas, NumPy, Django, Flask — and equally at home designing system architecture, debugging a tricky WebSocket connection, or fine-tuning an NLP pipeline. I enjoy solving messy, real problems cleanly.
+      </p>
+    </div>
+
+    <div class="about-highlights">
+      <div class="highlight-card">
+        <h4>🎓 B.Tech Graduate</h4>
+        <p>Dr. Ambedkar Institute of Technology for Handicapped, Kanpur — CGPA 7.03</p>
+      </div>
+      <div class="highlight-card">
+        <h4>🔬 IIT Kanpur Research Intern</h4>
+        <p>Python-based pipelines for single-particle tracking and live-cell image analysis.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>🤖 Voicebot Systems Developer</h4>
+        <p>1+ year building production-grade voicebot infrastructure at Novus Connect Pvt. Ltd.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>🌐 Polyglot Engineer</h4>
+        <p>AI/ML, NLP, backend APIs, WebSockets, Docker, and data engineering — all under one roof.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">// where I've worked</div>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="section-divider"></div>
+
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role">Software Developer</div>
+            <div class="timeline-company">Novus Connect Pvt. Ltd.</div>
+          </div>
+          <span class="timeline-date">Apr 2025 – Present</span>
+        </div>
+        <ul>
+          <li>Architected and developed a <strong style="color:var(--white)">scalable Dispatcher Engine</strong> that dynamically routes live telephony calls to specialised voicebots using YAML-based project definitions and real-time context — enabling rapid bot onboarding without modifying core logic.</li>
+          <li>Built both <strong style="color:var(--white)">inbound and outbound voicebot systems</strong> with interruptible speech pipelines, bidirectional WebSocket audio streaming, and parallelised TTS to reduce latency and improve user experience.</li>
+          <li>Deployed an <strong style="color:var(--white)">AI-powered Call QA Platform</strong> using speaker diarisation (Pyannote), acoustic analysis (Parselmouth), and Groq LLM scoring across five performance dimensions (empathy, compliance, clarity, professionalism, problem-solving) — supporting four Indian languages.</li>
+          <li>Implemented a <strong style="color:var(--white)">zero-shot intent recognition system</strong> combining spaCy NER with regex-based numerical entity extraction to capture structured policy data from unstructured speech.</li>
+          <li>Integrated AI modules with Django/REST backends, maintained production-grade logging and monitoring in Docker, and collaborated with cross-functional teams on data flow and reliability.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role">Student Research Associate</div>
+            <div class="timeline-company">IIT Kanpur</div>
+          </div>
+          <span class="timeline-date">Jan 2023 – Feb 2023</span>
+        </div>
+        <ul>
+          <li>Collaborated with PhD scholars on <strong style="color:var(--white)">super-resolution microscopy research</strong>, developing automated Python pipelines for single-particle tracking in live-cell imaging datasets.</li>
+          <li>Integrated tools like Fiji (ImageJ) and PyMOL to significantly reduce manual effort and improve analytical reproducibility.</li>
+          <li>Performed advanced quantitative analysis and visualisation of cellular dynamics, extracting actionable insights for ongoing biological research.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">// what I work with</div>
+  <h2 class="section-title">Skills & Technologies</h2>
+  <div class="section-divider"></div>
+
+  <div class="skills-grid reveal">
+
+    <div class="skill-group">
+      <div class="skill-group-label">
+        <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+        Programming
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Bash</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-label">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 11.5v-7l5 3.5-5 3.5z"/></svg>
+        Frameworks & Backend
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Django</span>
+        <span class="skill-tag">Flask</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">WebSockets</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-label">
+        <svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 010 2h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a1 1 0 010-2h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/></svg>
+        AI / ML
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Machine Learning</span>
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">Generative AI</span>
+        <span class="skill-tag">Agentic AI</span>
+        <span class="skill-tag">Hugging Face</span>
+        <span class="skill-tag">Scikit-learn</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-label">
+        <svg viewBox="0 0 24 24"><path d="M12 3v1m0 16v1M4.22 4.22l.7.7m14.14 14.14l.7.7M1 12h2m18 0h2M4.22 19.78l.7-.7M18.36 5.64l.7-.7"/></svg>
+        Voice & NLP
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">SpeechRecognition</span>
+        <span class="skill-tag">gTTS</span>
+        <span class="skill-tag">spaCy NER</span>
+        <span class="skill-tag">Pyannote</span>
+        <span class="skill-tag">Parselmouth</span>
+        <span class="skill-tag">librosa</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-label">
+        <svg viewBox="0 0 24 24"><path d="M13 2.05V4.1c3.95.49 7 3.85 7 7.9s-3.05 7.41-7 7.9v2.05c5.05-.5 9-4.76 9-9.95S18.05 2.55 13 2.05zM11 2.05C5.95 2.55 2 6.81 2 12s3.95 9.45 9 9.95v-2.05C6.05 19.41 3 16.35 3 12s3.05-7.41 8-7.9V2.05z"/></svg>
+        Data & BI
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">SQL Server</span>
+        <span class="skill-tag">Power BI</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-label">
+        <svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+        DevOps & Tools
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git & GitHub</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">RAG</span>
+        <span class="skill-tag">YAML Config</span>
+        <span class="skill-tag">ODBC</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">// what I've built</div>
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="section-divider"></div>
+
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <span class="project-number">01 /</span>
+      <h3 class="project-title">Voicebot Dispatcher & Real-Time Interaction Engine</h3>
+      <p class="project-problem">
+        Enterprises operating multiple voice services needed a single, scalable system to route incoming calls intelligently to the right bot — without rewriting core logic for every new product. The challenge was building a modular, low-latency dispatcher that could handle real-time audio and handle interruptions gracefully.
+      </p>
+      <div class="project-impact">
+        ✦ Reduced new bot onboarding time dramatically via YAML-driven configuration. Production-deployed with Docker, handling concurrent telephony calls with sub-second routing decisions.
+      </div>
+      <div class="project-stack">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">WebSocket</span>
+        <span class="tech-badge">Docker</span>
+        <span class="tech-badge">SpeechRecognition</span>
+        <span class="tech-badge">gTTS</span>
+        <span class="tech-badge">RAG</span>
+        <span class="tech-badge">YAML</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-number">02 /</span>
+      <h3 class="project-title">AI-Powered Call QA & Intent Analytics Platform</h3>
+      <p class="project-problem">
+        Manual quality assurance of customer service calls is slow, inconsistent, and unscalable. The goal was to automate evaluation across five performance dimensions using acoustic analysis, speaker diarisation, and LLM-based scoring — supporting multiple Indian languages.
+      </p>
+      <div class="project-impact">
+        ✦ Automated end-to-end call scoring with acoustic stress detection, role identification, and empathy/compliance metrics. Persistent SQL Server integration enables long-term performance tracking.
+      </div>
+      <div class="project-stack">
+        <span class="tech-badge">Pyannote</span>
+        <span class="tech-badge">Parselmouth</span>
+        <span class="tech-badge">Groq LLM</span>
+        <span class="tech-badge">spaCy NER</span>
+        <span class="tech-badge">SQL Server</span>
+        <span class="tech-badge">Python</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-number">03 /</span>
+      <h3 class="project-title">Zero-Shot Intent Recognition & NLP Pipeline</h3>
+      <p class="project-problem">
+        Insurance and telecom voicebots need to accurately extract structured policy details and numerical entities from natural, unscripted speech — across languages and dialects. Training data is expensive, making zero-shot approaches critical.
+      </p>
+      <div class="project-impact">
+        ✦ Achieved high-accuracy intent and entity extraction without labelled training data. Multi-language numerical entity extraction streamlined analytics for diverse linguistic contexts.
+      </div>
+      <div class="project-stack">
+        <span class="tech-badge">spaCy NER</span>
+        <span class="tech-badge">Hugging Face</span>
+        <span class="tech-badge">Regex</span>
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">Zero-shot Classification</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-number">04 /</span>
+      <h3 class="project-title">Outbound AI Voicebot for Automated Campaigns</h3>
+      <p class="project-problem">
+        Outbound calling for lead generation, reminders, and follow-ups is labour-intensive. The challenge was building an AI voicebot that could hold a natural, dynamic conversation, handle responses intelligently, and log structured outcomes to a backend — all in real time.
+      </p>
+      <div class="project-impact">
+        ✦ Fully automated outbound call campaigns with dynamic conversation flow. Integrated with REST APIs for live data injection and CRM logging, reducing agent workload significantly.
+      </div>
+      <div class="project-stack">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">Django</span>
+        <span class="tech-badge">REST API</span>
+        <span class="tech-badge">Generative AI</span>
+        <span class="tech-badge">WebSocket</span>
+        <span class="tech-badge">gTTS</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-number">05 /</span>
+      <h3 class="project-title">Microscopy Data Analysis Pipeline — IIT Kanpur</h3>
+      <p class="project-problem">
+        Biological research on live cells produces vast imaging datasets that require precise, repeatable single-particle tracking. Manual analysis was a bottleneck. The objective was to automate the full analysis pipeline, from raw image ingestion to quantitative visualisation.
+      </p>
+      <div class="project-impact">
+        ✦ Automated single-particle tracking significantly reduced researcher effort and eliminated manual inconsistencies. Findings contributed directly to ongoing PhD research projects at IIT Kanpur.
+      </div>
+      <div class="project-stack">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">Fiji / ImageJ</span>
+        <span class="tech-badge">PyMOL</span>
+        <span class="tech-badge">Pandas</span>
+        <span class="tech-badge">NumPy</span>
+        <span class="tech-badge">Matplotlib</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="section-tag">// download</div>
+  <h2 class="section-title" style="text-align:center">Resume</h2>
+  <div class="section-divider" style="margin:0 auto 3rem"></div>
+
+  <div class="resume-inner reveal">
+    <h3>Anjali Pandey — Software Developer</h3>
+    <p>Python · AI/ML · Voicebot Systems · Backend Engineering · NLP<br/>1+ year of industry experience · Open to new opportunities</p>
+    <a href="Anjali_p.pdf" download="Anjali_Pandey_Resume.pdf" class="btn-download">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Download Resume (PDF)
+    </a>
+    <p class="resume-file-hint">PDF · Last updated 2025</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">// let's connect</div>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="section-divider"></div>
+
+  <div class="contact-grid reveal">
+    <div class="contact-intro">
+      <p>
+        I'm currently open to new opportunities — whether it's a full-time role, a freelance project, or just a conversation about AI, voicebots, or backend systems. I respond thoughtfully and promptly.
+      </p>
+      <p>
+        The best way to reach me is via email or LinkedIn. I'm especially interested in roles involving conversational AI, NLP pipelines, backend development, or applied ML systems.
+      </p>
+
+      <div class="contact-links" style="margin-top:1.5rem">
+
+        <a href="mailto:anjalibt2024@gmail.com" class="contact-link">
+          <div class="contact-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">anjalibt2024@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="https://linkedin.com/in/anjali-pandey" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">linkedin.com/in/anjali-pandey</div>
+          </div>
+        </a>
+
+        <a href="https://github.com/Anjalipandey412" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.165 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          </div>
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-value">github.com/Anjalipandey412</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Jane Smith" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="jane@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Hi Anjali, I'd love to connect about..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center; padding:0.8rem;" onclick="handleFormSubmit(event)">
+        Send Message
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed & built by <span>Anjali Pandey</span> · Software Developer · 2025</p>
+  <p style="margin-top:0.4rem; font-size:0.72rem; opacity:0.5;">Noida, Uttar Pradesh · anjalibt2024@gmail.com</p>
+</footer>
+
+<script>
+  // ── Hamburger ──
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // ── Close nav on link click ──
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── Active nav highlight ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? 'var(--teal)' : '';
+    });
+  });
+
+  // ── Form ──
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#2dd4bf';
+    setTimeout(() => {
+      btn.innerHTML = 'Send Message <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+      btn.style.background = '';
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
